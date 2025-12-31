@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My world</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#2b0036,#0b0014);
+  font-family:'Courier New',monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:#ffb3ff;
+}
+.card{
+  background:rgba(0,0,0,.6);
+  border:1px solid #ff66ff;
+  border-radius:18px;
+  padding:26px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  box-shadow:0 0 25px #ff66ff55;
+}
+.hidden{display:none}
+h1{font-size:20px;color:#ff8fff}
+p{font-size:14px;line-height:1.6}
+button,input{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:none;
+  border-radius:999px;
+  font-size:14px;
+}
+button{
+  background:linear-gradient(135deg,#ff6ad5,#c77dff);
+  font-weight:bold;
+  cursor:pointer;
+}
+input{
+  background:#1b001f;
+  color:#ffb3ff;
+  border:1px solid #ff66ff;
+  text-align:center;
+}
+
+/* LOVE RAIN */
+.love{
+  position:fixed;
+  top:-20px;
+  font-size:18px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+.small{font-size:11px;opacity:.5}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="card" id="cover">
+  <h1 id="typing"></h1>
+  <p style="opacity:.6">press to start</p>
+  <button onclick="start()">START</button>
+</div>
+
+<!-- TAP -->
+<div class="card hidden" id="tapPage">
+  <h1 id="title">JANGAN SOK SIBUK,<br>TAP INI AJA 7 KALI</h1>
+  <p id="hugText">MAU DIPELUK BERAPA KALI: 0</p>
+  <p id="tapText">TAP: 0 / 7</p>
+  <button id="tapBtn">TAP 💗</button>
+
+  <div id="afterTap" class="hidden">
+    <button onclick="toPromo()">AMBIL PROMO (RYUKEN) MU SEKARANG</button>
+    <button onclick="loveTransition()" style="background:#ff8fdc">
+      GAMAU AMBIL PROMO (RYUKEN)
+    </button>
+  </div>
+
+  <p class="small">DIBUAT KESAYANGAN KAMU (RYUKEN)</p>
+</div>
+
+<!-- NOTE SETELAH LOVE -->
+<div class="card hidden" id="loveNote">
+  <h1>Eitss ga boleh nolak</h1>
+  <p>
+    Bersiaplah kalau berani nolak aku.<br><br>
+    I love you.
+  </p>
+  <button onclick="toPromo()">MASUKKAN KODE PROMO</button>
+</div>
+
+<!-- PROMO -->
+<div class="card hidden" id="promoPage">
+  <h1>MASUKIN KODE PROMO</h1>
+  <input id="code" placeholder="kode promo kamu">
+  <button onclick="check()">LANJUT</button>
+</div>
+
+<!-- FINAL NOTE -->
+<div class="card hidden" id="notePage">
+  <h1>📅 Date Invitation</h1>
+  <p>
+    Cie, nihaofineshyt pinter banget sih<br><br>
+    kalau gini kan, terpaksa deh harus main bareng,
+    cerita bareng, nonton bareng dan terus bareng aku.<br><br>
+    Gimana? Setuju, kan sayang?
+  </p>
+  <button onclick="alert('YEAYYY, aku tunggu ya.')">
+    MANA BISA NOLAK.
+  </button>
+</div>
+
+<script>
+/* TYPING COVER */
+const text="halo… sayangku"
+let i=0
+setInterval(()=>{
+  if(i<text.length){
+    typing.innerText+=text[i]
+    i++
+  }
+},80)
+
+function start(){
+  cover.classList.add('hidden')
+  tapPage.classList.remove('hidden')
+}
+
+/* TAP */
+let tap=0,hug=0
+tapBtn.onclick=()=>{
+  tap++;hug++
+  tapText.innerText=`TAP: ${tap} / 7`
+  hugText.innerText=`MAU DIPELUK BERAPA KALI: ${hug}`
+  if(tap>=7){
+    title.innerHTML='AH BERHASIL'
+    tapBtn.classList.add('hidden')
+    afterTap.classList.remove('hidden')
+  }
+}
+
+/* LOVE TRANSITION */
+function loveTransition(){
+  for(let i=0;i<30;i++){
+    let l=document.createElement('div')
+    l.className='love'
+    l.innerText='💗'
+    l.style.left=Math.random()*100+'vw'
+    l.style.animationDuration=2+Math.random()*2+'s'
+    document.body.appendChild(l)
+    setTimeout(()=>l.remove(),4000)
+  }
+  setTimeout(()=>{
+    tapPage.classList.add('hidden')
+    loveNote.classList.remove('hidden')
+  },1200)
+}
+
+function toPromo(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'))
+  promoPage.classList.remove('hidden')
+}
+
+function check(){
+  if(code.value.toLowerCase()==='kern rhiana'){
+    promoPage.classList.add('hidden')
+    notePage.classList.remove('hidden')
+  }else{
+    alert('kode salah, sayang')
+  }
+}
+</script>
+
+</body>
+</html>
